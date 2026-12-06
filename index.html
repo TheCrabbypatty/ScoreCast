@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ScoreCast — Predict your real test score</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f4f1;
+    --bg2:#e9ede8;
+    --card:#ffffff;
+    --card2:#f7f8f6;
+    --ink:#14201a;
+    --ink2:#3d4a42;
+    --muted:#6b7a70;
+    --line:#d9e0d9;
+    --line2:#c8d2c7;
+    --teal:#0f766e;
+    --teal-dark:#0b5e57;
+    --teal-soft:#e0f2ef;
+    --amber:#b45309;
+    --amber-soft:#fef3c7;
+    --amber-bg:#fffbeb;
+    --red:#b42318;
+    --red-soft:#fef2f2;
+    --green:#15803d;
+    --green-soft:#f0fdf4;
+    --shadow:0 1px 2px rgba(20,32,26,.06), 0 8px 24px rgba(20,32,26,.06);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1411;
+      --bg2:#151c17;
+      --card:#1a221c;
+      --card2:#212b23;
+      --ink:#eef4ef;
+      --ink2:#c2cec4;
+      --muted:#8fa195;
+      --line:#2c3a2f;
+      --line2:#3a4a3e;
+      --teal:#2dd4bf;
+      --teal-dark:#5eead4;
+      --teal-soft:#12312d;
+      --amber:#fbbf24;
+      --amber-soft:#3a2e0a;
+      --amber-bg:#2a2208;
+      --red:#fca5a5;
+      --red-soft:#3b1512;
+      --green:#86efac;
+      --green-soft:#142e1c;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family: ui-sans-system, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  button, input, select{font:inherit}
+  button, select, input[type="number"], input[type="text"], input[type="date"]{min-height:44px}
+  a{color:var(--teal)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 48px}
+
+  /* Header */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    background:var(--card);
+  }
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:18px 18px 16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between}
+  .brand{display:flex;gap:14px;align-items:flex-start}
+  .mark{
+    width:48px;height:48px;border-radius:12px;background:var(--ink);color:#fff;
+    display:grid;place-items:center;flex-shrink:0;
+  }
+  @media (prefers-color-scheme: dark){ .mark{background:var(--teal);color:#0f1411} }
+  .mark svg{width:26px;height:26px}
+  h1{
+    font-family:Archivo, ui-sans-system, sans-serif;
+    font-size:32px;line-height:.95;letter-spacing:-.03em;font-weight:900;margin:2px 0 4px;
+  }
+  .tagline{font-size:15px;color:var(--ink2);max-width:520px;margin:0}
+  .tagline strong{color:var(--ink)}
+  .header-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line);background:var(--card2);border-radius:999px;
+    padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap;
+  }
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;flex-shrink:0}
+  .pill.amber{border-color:#fde68a;background:var(--amber-bg);color:var(--amber)}
+  @media (prefers-color-scheme: dark){ .pill.amber{border-color:#574a12} }
+
+  /* Demo bar */
+  .demo-bar{
+    margin-top:18px;
+    background:var(--ink);color:#fff;border-radius:var(--radius);padding:16px 18px;
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  }
+  @media (prefers-color-scheme: dark){ .demo-bar{background:#1e2e25;border:1px solid var(--line)} }
+  .demo-bar h2{font-family:Archivo,sans-serif;font-size:15px;margin:0 0 2px;letter-spacing:-.01em}
+  .demo-bar p{margin:0;font-size:13.5px;opacity:.82;max-width:520px}
+  .demo-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .demo-btn{
+    border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;
+    border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px;
+  }
+  .demo-btn:hover{background:rgba(255,255,255,.16)}
+  .demo-btn.ghost{background:transparent}
+
+  /* Layout */
+  .layout{display:grid;grid-template-columns:1fr 400px;gap:18px;margin-top:18px;align-items:start}
+  @media (max-width:900px){ .layout{grid-template-columns:1fr} }
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;
+  }
+  .card + .card{margin-top:18px}
+  .card h2{
+    font-family:Archivo,sans-serif;font-size:17px;letter-spacing:-.02em;margin:0 0 4px;font-weight:800;
+    display:flex;align-items:center;gap:8px;
+  }
+  .card h2 .num{
+    width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
+    font-size:13px;display:grid;place-items:center;flex-shrink:0;font-family:IBM Plex Mono,monospace;
+  }
+  @media (prefers-color-scheme: dark){ .card h2 .num{color:#0f1411} }
+  .sub{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+
+  label{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:6px}
+  input[type="text"], input[type="number"], input[type="date"], select{
+    width:100%;border:1px solid var(--line2);border-radius:10px;background:var(--card);
+    color:var(--ink);padding:10px 12px;font-size:15px;outline:none;
+  }
+  input:focus, select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:12px}
+  @media (max-width:560px){ .grid2,.grid3{grid-template-columns:1fr 1fr} .grid3 .span2{grid-column:span 2} }
+  .field{margin-bottom:12px}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+
+  .presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .preset{
+    border:1px solid var(--line2);background:var(--card2);border-radius:999px;
+    padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:38px;color:var(--ink2);
+  }
+  .preset.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){ .preset.active{background:var(--teal);color:#0f1411;border-color:var(--teal)} }
+
+  /* Add form */
+  .add-box{background:var(--card2);border:1px dashed var(--line2);border-radius:12px;padding:14px}
+  .cond-row{display:flex;flex-wrap:wrap;gap:7px}
+  .cond-btn{
+    border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:8px 12px;
+    font-size:13px;font-weight:600;cursor:pointer;min-height:38px;color:var(--ink2);
+  }
+  .cond-btn.active{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-dark);font-weight:800}
+  .btn-primary{
+    background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 18px;
+    font-weight:800;font-size:14.5px;cursor:pointer;width:100%;margin-top:12px;
+  }
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#0f1411} }
+  .btn-primary:hover{background:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .btn-primary:hover{background:#5eead4} }
+  .error{font-size:13px;color:var(--red);margin-top:8px;display:none;font-weight:600}
+  .error.show{display:block}
+
+  /* Entries list */
+  .entries{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+  .entry{
+    display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);
+  }
+  .entry-score{font-family:IBM Plex Mono,monospace;font-weight:700;font-size:20px;min-width:64px}
+  .entry-score small{font-size:12px;color:var(--muted);font-weight:500}
+  .entry-meta{flex:1;min-width:0}
+  .entry-meta b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .entry-meta span{font-size:12.5px;color:var(--muted)}
+  .badge{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap}
+  .badge.full{background:var(--green-soft);color:var(--green);border:1px solid #bbf7d0}
+  .badge.mid{background:var(--amber-soft);color:var(--amber);border:1px solid #fde68a}
+  .badge.low{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+  @media (prefers-color-scheme: dark){ .badge.full{border-color:#14532d} .badge.mid{border-color:#574a12} }
+  .del{
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card2);
+    cursor:pointer;display:grid;place-items:center;font-size:18px;color:var(--muted);flex-shrink:0;
+  }
+  .del:hover{color:var(--red);border-color:var(--red)}
+  .empty{
+    border:1px dashed var(--line2);border-radius:12px;padding:22px 16px;text-align:center;color:var(--muted);font-size:14px;
+  }
+  .empty strong{color:var(--ink);display:block;font-size:15px;margin-bottom:4px}
+  .list-head{display:flex;justify-content:space-between;align-items:center;margin-top:18px;margin-bottom:2px}
+  .list-head span{font-size:13px;font-weight:700;color:var(--ink2)}
+  .text-btn{background:none;border:0;color:var(--red);font-size:13px;font-weight:700;cursor:pointer;padding:8px 6px;min-height:36px}
+
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  @media (max-width:560px){ .stats-row{grid-template-columns:repeat(2,1fr)} }
+  .stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat b{font-family:IBM Plex Mono,monospace;font-size:17px;display:block;line-height:1.1}
+  .stat span{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+
+  /* Prediction panel */
+  .predict{position:sticky;top:14px}
+  @media (max-width:900px){ .predict{position:static} }
+  .pred-top{text-align:center;padding:6px 0 2px}
+  .pred-label{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .pred-score{font-family:Archivo,sans-serif;font-weight:900;font-size:64px;line-height:1;letter-spacing:-.04em;margin:6px 0 2px}
+  .pred-score small{font-size:22px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .pred-range{font-family:IBM Plex Mono,monospace;font-size:14px;color:var(--ink2);font-weight:600}
+  .pred-range b{color:var(--ink)}
+  .goal-line{margin-top:10px;font-size:13.5px;border-radius:10px;padding:9px 12px;display:none}
+  .goal-line.show{display:block}
+  .goal-line.good{background:var(--green-soft);color:var(--green);border:1px solid #bbf7d0}
+  .goal-line.bad{background:var(--amber-bg);color:var(--amber);border:1px solid #fde68a}
+  @media (prefers-color-scheme: dark){ .goal-line.good{border-color:#14532d} .goal-line.bad{border-color:#574a12} }
+
+  /* Trust meter */
+  .trust-wrap{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+  .trust-head{display:flex;gap:16px;align-items:center}
+  .gauge{width:104px;height:104px;flex-shrink:0;position:relative}
+  .gauge svg{transform:rotate(-90deg)}
+  .gauge-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+  .gauge-center b{font-family:Archivo,sans-serif;font-size:28px;line-height:1;display:block}
+  .gauge-center span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .trust-text h3{margin:0 0 4px;font-family:Archivo,sans-serif;font-size:18px;letter-spacing:-.01em}
+  .trust-text p{margin:0;font-size:13.5px;color:var(--ink2)}
+  .trust-bar{height:8px;background:var(--bg2);border-radius:999px;overflow:hidden;margin-top:14px}
+  .trust-fill{height:100%;border-radius:999px;transition:width .5s ease, background .3s}
+  .breakdown{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .bd-row{display:grid;grid-template-columns:118px 1fr 34px;gap:10px;align-items:center;font-size:12.5px}
+  .bd-row label{margin:0;text-transform:none;letter-spacing:0;font-size:12.5px}
+  .bd-track{height:6px;background:var(--bg2);border-radius:999px;overflow:hidden}
+  .bd-fill{height:100%;background:var(--teal);border-radius:999px;transition:width .4s}
+  .bd-fill.weak{background:#d97706}
+  .bd-fill.bad{background:#dc2626}
+  .bd-val{font-family:IBM Plex Mono,monospace;font-weight:700;text-align:right;font-size:12px}
+
+  .next-box{margin-top:18px;background:var(--teal-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .next-box h3{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dark)}
+  .next-box ol{margin:0;padding-left:18px;font-size:14px;color:var(--ink)}
+  .next-box li{margin-bottom:7px}
+  .next-box li:last-child{margin-bottom:0}
+  .next-box li b{font-weight:800}
+
+  /* Chart */
+  .chart-wrap{margin-top:4px}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink2);margin-bottom:8px}
+  .chart-legend span{display:inline-flex;gap:6px;align-items:center}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .chart-box{border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:10px 6px 4px;overflow:hidden}
+  .chart-box svg{width:100%;height:auto;display:block}
+  .chart-empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:14px}
+
+  .how{font-size:14px;color:var(--ink2)}
+  .how p{margin:0 0 10px}
+  .how p:last-child{margin:0}
+  .how code{font-family:IBM Plex Mono,monospace;font-size:12.5px;background:var(--card2);border:1px solid var(--line);padding:1px 5px;border-radius:6px}
+  details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+  summary{cursor:pointer;font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center}
+  .foot{margin-top:18px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M15 6h3v3"/><circle cx="8" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="18" cy="6" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div>
+        <h1>ScoreCast</h1>
+        <p class="tagline">Predict your <strong>real test score</strong> from your practice scores — and see exactly how much you should trust that number.</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="pill"><i></i> Weighted by recency &amp; trend</span>
+      <span class="pill amber">Best with 3+ practice tests</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="demo-bar" aria-label="Try an example">
+    <div>
+      <h2>New here? Try it in 10 seconds</h2>
+      <p>Load an example student to see the prediction and trust meter in action, then replace it with your own scores.</p>
+    </div>
+    <div class="demo-actions">
+      <button class="demo-btn" data-demo="steady">Steady climber</button>
+      <button class="demo-btn" data-demo="swingy">Inconsistent scores</button>
+      <button class="demo-btn" data-demo="sparse">Only 1 test</button>
+      <button class="demo-btn ghost" id="clearDemo">Clear all</button>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <!-- Setup -->
+      <section class="card" aria-labelledby="setup-h">
+        <h2 id="setup-h"><span class="num">1</span> Your test</h2>
+        <p class="sub">Set the scale once. Every practice score you add uses the same scale.</p>
+
+        <div class="presets" id="presets" role="group" aria-label="Test scale presets">
+          <button class="preset active" data-max="100" data-name="Class test">Class test · /100</button>
+          <button class="preset" data-max="1600" data-name="SAT">SAT · /1600</button>
+          <button class="preset" data-max="36" data-name="ACT">ACT · /36</button>
+          <button class="preset" data-max="5" data-name="AP exam">AP · /5</button>
+          <button class="preset" data-max="120" data-name="Custom test">Custom</button>
+        </div>
+
+        <div class="grid3">
+          <div class="field span2">
+            <label for="testName">Test name</label>
+            <input type="text" id="testName" value="Class test" placeholder="e.g. AP Calc Unit 4 Test" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="maxScore">Max score</label>
+            <input type="number" id="maxScore" value="100" min="1" step="any">
+          </div>
+          <div class="field">
+            <label for="targetScore">Goal score <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)">(optional)</span></label>
+            <input type="number" id="targetScore" placeholder="—" min="0" step="any">
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field" style="margin-bottom:0">
+            <label for="testDate">Real test date <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)">(optional)</span></label>
+            <input type="date" id="testDate">
+          </div>
+          <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end">
+            <p class="hint" id="daysHint" style="margin:0">Add a date and ScoreCast will factor in how much runway you have left.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add scores -->
+      <section class="card" aria-labelledby="add-h">
+        <h2 id="add-h"><span class="num">2</span> Your practice scores</h2>
+        <p class="sub">Add them in the order you took them, oldest first. Honest conditions matter — an untimed practice is not the same signal as a timed, full-length one.</p>
+
+        <div class="add-box">
+          <div class="grid3">
+            <div class="field" style="margin-bottom:10px">
+              <label for="newScore">Score</label>
+              <input type="number" id="newScore" placeholder="e.g. 82" step="any" inputmode="decimal">
+            </div>
+            <div class="field" style="margin-bottom:10px">
+              <label for="newDate">Date taken</label>
+              <input type="date" id="newDate">
+            </div>
+            <div class="field" style="margin-bottom:10px">
+              <label for="newLabel">Label <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)">(optional)</span></label>
+              <input type="text" id="newLabel" placeholder="Practice 3" autocomplete="off">
+            </div>
+          </div>
+          <label>How did you take it?</label>
+          <div class="cond-row" id="condRow" role="group" aria-label="Practice conditions">
+            <button class="cond-btn active" data-cond="full">Timed · full-length · no aids</button>
+            <button class="cond-btn" data-cond="timed">Timed, but partial / with breaks</button>
+            <button class="cond-btn" data-cond="casual">Untimed / open notes</button>
+          </div>
+          <button class="btn-primary" id="addBtn">+ Add practice score</button>
+          <p class="error" id="addError" role="alert"></p>
+        </div>
+
+        <div class="list-head">
+          <span id="countLabel">0 practice tests added</span>
+          <button class="text-btn" id="clearAll">Remove all</button>
+        </div>
+        <div class="entries" id="entries"></div>
+
+        <div class="stats-row" id="statsRow" style="display:none">
+          <div class="stat"><b id="stAvg">—</b><span>Average</span></div>
+          <div class="stat"><b id="stBest">—</b><span>Best</span></div>
+          <div class="stat"><b id="stRecent">—</b><span>Most recent</span></div>
+          <div class="stat"><b id="stTrend">—</b><span>Trend / test</span></div>
+        </div>
+      </section>
+
+      <!-- Chart -->
+      <section class="card" aria-labelledby="chart-h">
+        <h2 id="chart-h"><span class="num">3</span> Your trajectory</h2>
+        <p class="sub">Each dot is a practice test. The dashed marker is where ScoreCast expects the real test to land, with the shaded band as the likely range.</p>
+        <div class="chart-wrap">
+          <div class="chart-legend">
+            <span><i class="dot" style="background:var(--teal)"></i> Practice score</span>
+            <span><i class="dot" style="background:var(--amber)"></i> Predicted real score</span>
+            <span><i class="dot" style="background:var(--line2);border-radius:3px;width:18px;height:10px"></i> Likely range</span>
+          </div>
+          <div class="chart-box" id="chartBox">
+            <div class="chart-empty">Add at least one practice score and your trajectory will appear here.</div>
+          </div>
+        </div>
+
+        <details>
+          <summary>How ScoreCast calculates this</summary>
+          <div class="how" style="margin-top:10px">
+            <p><strong>Prediction:</strong> a recency-weighted average of your practice scores (your latest test counts the most, older ones decay by 20% each step back), plus half of your per-test trend projected one test forward. A rising trend nudges the prediction up; a falling one pulls it down — but never by the full slope, because trends rarely continue in a straight line.</p>
+            <p><strong>Likely range:</strong> built from how spread out your scores are and how many you have. Fewer, swingier scores = a wider range. The range is roughly <code>prediction ± (spread ÷ √n × 1.4 + a small floor)</code>, clamped to the test scale.</p>
+            <p><strong>Trust score:</strong> 100 points across four things — how many tests you've taken (35), how consistent they are (25), how test-like the conditions were (25), and how recent the latest one is (15). It measures the quality of the <em>evidence</em>, not how good your score is. A low predicted score can still have high trust.</p>
+            <p>This is an estimate from your practice data only. It can't account for test-day nerves, sleep, or a test that covers different material than your practices did.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- Prediction -->
+    <aside class="card predict" aria-labelledby="pred-h">
+      <h2 id="pred-h" class="sr-only">Your prediction</h2>
+      <div class="pred-top">
+        <div class="pred-label">Predicted real score</div>
+        <div class="pred-score" id="predScore">—</div>
+        <div class="pred-range" id="predRange">Add a practice score to get a prediction</div>
+        <div class="goal-line" id="goalLine"></div>
+      </div>
+
+      <div class="trust-wrap">
+        <div class="trust-head">
+          <div class="gauge" aria-hidden="true">
+            <svg width="104" height="104" viewBox="0 0 104 104">
+              <circle cx="52" cy="52" r="44" fill="none" stroke="var(--bg2)" stroke-width="10"/>
+              <circle id="gaugeArc" cx="52" cy="52" r="44" fill="none" stroke="#cbd5c9" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset .5s ease, stroke .3s"/>
+            </svg>
+            <div class="gauge-center"><div><b id="trustNum">—</b><span>Trust / 100</span></div></div>
+          </div>
+          <div class="trust-text">
+            <h3 id="trustTitle">No data yet</h3>
+            <p id="trustDesc">The trust meter rates how reliable this prediction is, based on the practice evidence behind it.</p>
+          </div>
+        </div>
+        <div class="trust-bar"><div class="trust-fill" id="trustFill" style="width:0%;background:#cbd5c9"></div></div>
+
+        <div class="breakdown" id="breakdown">
+          <div class="bd-row"><label>Amount of data</label><div class="bd-track"><div class="bd-fill" data-bd="amount" style="width:0%"></div></div><span class="bd-val" data-bdv="amount">0/35</span></div>
+          <div class="bd-row"><label>Consistency</label><div class="bd-track"><div class="bd-fill" data-bd="consist" style="width:0%"></div></div><span class="bd-val" data-bdv="consist">0/25</span></div>
+          <div class="bd-row"><label>Test-like conditions</label><div class="bd-track"><div class="bd-fill" data-bd="cond" style="width:0%"></div></div><span class="bd-val" data-bdv="cond">0/25</span></div>
+          <div class="bd-row"><label>Recency</label><div class="bd-track"><div class="bd-fill" data-bd="recent" style="width:0%"></div></div><span class="bd-val" data-bdv="recent">0/15</span></div>
+        </div>
+
+        <div class="next-box">
+          <h3>What to do next</h3>
+          <ol id="nextList">
+            <li><b>Add your first practice score</b> above — even one score gives you a starting estimate.</li>
+            <li><b>Aim for 3+ tests</b> under timed, full-length conditions. That's where predictions start meaning something.</li>
+          </ol>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <p class="foot">ScoreCast · Built for BUILD 4 ALL · Your scores stay in this tab — nothing is saved or sent anywhere.<br>Use the prediction as a planning tool, not a guarantee: the fastest way to raise it is another honest, timed practice test.</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var state = {
+    entries: [], // {score, date (yyyy-mm-dd or ''), label, cond: 'full'|'timed'|'casual'}
+    cond: 'full'
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var els = {
+    testName: $('testName'), maxScore: $('maxScore'), target: $('targetScore'), testDate: $('testDate'),
+    daysHint: $('daysHint'), newScore: $('newScore'), newDate: $('newDate'), newLabel: $('newLabel'),
+    addBtn: $('addBtn'), addError: $('addError'), entries: $('entries'), countLabel: $('countLabel'),
+    statsRow: $('statsRow'), stAvg: $('stAvg'), stBest: $('stBest'), stRecent: $('stRecent'), stTrend: $('stTrend'),
+    predScore: $('predScore'), predRange: $('predRange'), goalLine: $('goalLine'),
+    trustNum: $('trustNum'), trustTitle: $('trustTitle'), trustDesc: $('trustDesc'),
+    trustFill: $('trustFill'), gaugeArc: $('gaugeArc'), nextList: $('nextList'),
+    chartBox: $('chartBox')
+  };
+
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  els.newDate.value = todayStr();
+
+  function fmt(n, max){
+    if (max >= 100) return String(Math.round(n));
+    if (max >= 20) return (Math.round(n*10)/10).toString().replace(/\.0$/,'');
+    return (Math.round(n*100)/100).toString().replace(/\.?0+$/,'');
+  }
+  function maxVal(){
+    var m = parseFloat(els.maxScore.value);
+    return (isFinite(m) && m > 0) ? m : 100;
+  }
+  function condInfo(c){
+    if (c === 'full') return {label:'Timed · full-length', cls:'full', weight:1};
+    if (c === 'timed') return {label:'Timed · partial', cls:'mid', weight:0.6};
+    return {label:'Untimed / open notes', cls:'low', weight:0.3};
+  }
+  function niceDate(s){
+    if (!s) return 'No date';
+    var p = s.split('-'); if (p.length !== 3) return s;
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return months[parseInt(p[1],10)-1] + ' ' + parseInt(p[2],10) + ', ' + p[0];
+  }
+  function daysBetween(a, b){ // yyyy-mm-dd strings -> whole days b - a
+    var da = new Date(a + 'T12:00:00'), db = new Date(b + 'T12:00:00');
+    return Math.round((db - da) / 86400000);
+  }
+
+  /* ---------- Presets ---------- */
+  document.querySelectorAll('.preset').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.preset').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      els.maxScore.value = btn.getAttribute('data-max');
+      els.testName.value = btn.getAttribute('data-name');
+      els.target.value = '';
+      render();
+    });
+  });
+  els.maxScore.addEventListener('input', function(){
+    document.querySelectorAll('.preset').forEach(function(b){ b.classList.remove('active'); });
+    render();
+  });
+  els.testName.addEventListener('input', render);
+  els.target.addEventListener('input', render);
+  els.testDate.addEventListener('change', render);
+
+  /* ---------- Condition picker ---------- */
+  document.querySelectorAll('.cond-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.cond-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      state.cond = btn.getAttribute('data-cond');
+    });
+  });
+
+  /* ---------- Add / remove ---------- */
+  function showError(msg){
+    els.addError.textContent = msg;
+    els.addError.classList.add('show');
+  }
+  function hideError(){ els.addError.classList.remove('show'); }
+
+  function addEntry(score, date, label, cond){
+    state.entries.push({score: score, date: date || '', label: label || '', cond: cond || 'full'});
+    render();
+  }
+  els.addBtn.addEventListener('click', function(){
+    var max = maxVal();
+    var raw = els.newScore.value.trim();
+    var score = parseFloat(raw);
+    if (raw === '' || !isFinite(score)){ showError('Enter a score first — a number between 0 and ' + fmt(max, max) + '.'); return; }
+    if (score < 0 || score > max){ showError('That score is outside the 0–' + fmt(max, max) + ' scale. Check the max score in step 1 if your test uses a different scale.'); return; }
+    hideError();
+    addEntry(score, els.newDate.value, els.newLabel.value.trim(), state.cond);
+    els.newScore.value = '';
+    els.newLabel.value = '';
+    els.newScore.focus();
+  });
+  els.newScore.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); els.addBtn.click(); } });
+
+  $('clearAll').addEventListener('click', function(){ state.entries = []; render(); });
+  $('clearDemo').addEventListener('click', function(){ state.entries = []; render(); });
+
+  /* ---------- Demo data ---------- */
+  function daysAgo(n){
+    var d = new Date(); d.setDate(d.getDate() - n);
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  var demos = {
+    steady: {
+      name:'Class test', max:100, target:88,
+      rows:[
+        [68, 21, 'Practice 1', 'full'],
+        [74, 14, 'Practice 2', 'full'],
+        [79, 7,  'Practice 3', 'full'],
+        [84, 2,  'Practice 4', 'full']
+      ]
+    },
+    swingy: {
+      name:'Class test', max:100, target:85,
+      rows:[
+        [91, 18, 'Practice 1', 'casual'],
+        [63, 11, 'Practice 2', 'timed'],
+        [88, 6,  'Practice 3', 'casual'],
+        [66, 1,  'Practice 4', 'full']
+      ]
+    },
+    sparse: {
+      name:'SAT', max:1600, target:1400,
+      rows:[
+        [1280, 9, 'Practice 1', 'timed']
+      ]
+    }
+  };
+  document.querySelectorAll('[data-demo]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var d = demos[btn.getAttribute('data-demo')];
+      if (!d) return;
+      els.testName.value = d.name;
+      els.maxScore.value = d.max;
+      els.target.value = d.target;
+      document.querySelectorAll('.preset').forEach(function(b){
+        b.classList.toggle('active', parseFloat(b.getAttribute('data-max')) === d.max && b.getAttribute('data-name') === d.name);
+      });
+      state.entries = d.rows.map(function(r){
+        return {score: r[0], date: daysAgo(r[1]), label: r[2], cond: r[3]};
+      });
+      render();
+      document.querySelector('.predict').scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+  });
+
+  /* ---------- Core math ---------- */
+  function compute(){
+    var max = maxVal();
+    var e = state.entries;
+    var n = e.length;
+    if (n === 0) return null;
+
+    // Recency weights: latest = 1, each step back x0.8
+    var weights = [], wSum = 0;
+    for (var i = 0; i < n; i++){ var w = Math.pow(0.8, n - 1 - i); weights.push(w); wSum += w; }
+    var wMean = 0;
+    for (i = 0; i < n; i++) wMean += e[i].score * weights[i];
+    wMean /= wSum;
+
+    var mean = e.reduce(function(s,x){ return s + x.score; }, 0) / n;
+    var variance = e.reduce(function(s,x){ return s + Math.pow(x.score - mean, 2); }, 0) / n;
+    var sd = Math.sqrt(variance);
+    var best = Math.max.apply(null, e.map(function(x){ return x.score; }));
+
+    // Linear trend (score per test, by order)
+    var slope = 0;
+    if (n >= 2){
+      var xm = (n - 1) / 2, num = 0, den = 0;
+      for (i = 0; i < n; i++){ num += (i - xm) * (e[i].score - mean); den += Math.pow(i - xm, 2); }
+      slope = den ? num / den : 0;
+    }
+
+    var pred = wMean + slope * 0.5;
+    pred = Math.max(0, Math.min(max, pred));
+
+    var margin;
+    if (n === 1){ margin = max * 0.09; }
+    else { margin = (sd / Math.sqrt(n)) * 1.4 + max * 0.012; }
+    var low = Math.max(0, pred - margin), high = Math.min(max, pred + margin);
+
+    /* Trust components */
+    // Amount (35)
+    var amountPts = [0, 9, 18, 26, 31, 35][Math.min(n, 5)];
+    if (n > 5) amountPts = 35;
+    // Consistency (25) — spread relative to scale
+    var consistPts;
+    if (n === 1) consistPts = 10;
+    else {
+      var cv = sd / max; // spread as fraction of scale
+      if (cv <= 0.02) consistPts = 25;
+      else if (cv <= 0.04) consistPts = 21;
+      else if (cv <= 0.07) consistPts = 16;
+      else if (cv <= 0.11) consistPts = 10;
+      else consistPts = 5;
+    }
+    // Conditions (25)
+    var condAvg = e.reduce(function(s,x){ return s + condInfo(x.cond).weight; }, 0) / n;
+    var condPts = Math.round(condAvg * 25);
+    // Recency (15)
+    var recentPts = 7; // no date -> middle credit
+    var lastDate = e[n-1].date;
+    if (lastDate){
+      var age = daysBetween(lastDate, todayStr());
+      if (age <= 3) recentPts = 15;
+      else if (age <= 7) recentPts = 13;
+      else if (age <= 14) recentPts = 10;
+      else if (age <= 30) recentPts = 6;
+      else recentPts = 3;
+      if (age < 0) recentPts = 7;
+    }
+    var trust = amountPts + consistPts + condPts + recentPts;
+
+    return {
+      n:n, mean:mean, sd:sd, best:best, slope:slope, pred:pred, low:low, high:high, margin:margin,
+      trust:trust, amountPts:amountPts, consistPts:consistPts, condPts:condPts, recentPts:recentPts,
+      condAvg:condAvg, lastDate:lastDate
+    };
+  }
+
+  function trustMeta(t){
+    if (t >= 85) return {title:'High trust', color:'#15803d', desc:'Plenty of recent, consistent, test-like data. Plan around this number — it is unlikely to be far off.'};
+    if (t >= 65) return {title:'Solid trust', color:'#0f766e', desc:'A usable prediction. The range is honest — your real score will most likely land inside it.'};
+    if (t >= 40) return {title:'Shaky trust', color:'#b45309', desc:'Treat this as a rough estimate, not a forecast. One or two more good practice tests would tighten it a lot.'};
+    return {title:'Low trust', color:'#b42318', desc:'This is mostly a guess right now. The number matters less than the range — and the fix list below matters most.'};
+  }
+
+  function nextSteps(r){
+    var max = maxVal();
+    var steps = [];
+    if (!r){
+      return [
+        '<b>Add your first practice score</b> above — even one score gives you a starting estimate.',
+        '<b>Aim for 3+ tests</b> under timed, full-length conditions. That is where predictions start meaning something.'
+      ];
+    }
+    // Rank weaknesses
+    var gaps = [
+      {key:'amount', frac: r.amountPts/35, html:'<b>Take more practice tests.</b> You have ' + r.n + (r.n===1?' test':' tests') + ' — the prediction firms up fast between tests 2 and 4. One more test is the single biggest trust boost available.'},
+      {key:'consist', frac: r.consistPts/25, html:'<b>Find out why your scores swing.</b> Your spread is ±' + fmt(r.sd, max) + ' points. Grade each practice by topic: if the misses cluster in one area, that is your study target — steadier scores mean a tighter, more trustworthy range.'},
+      {key:'cond', frac: r.condPts/25, html:'<b>Make your next practice test-like:</b> timed, full-length, no notes, one sitting. Untimed scores usually flatter you, so ScoreCast discounts them — a realistic run is worth more than a higher casual one.'},
+      {key:'recent', frac: r.recentPts/15, html:'<b>Take a fresh practice soon.</b> Your latest score is aging — what you can do this week predicts test day better than what you could do weeks ago.'}
+    ];
+    gaps.sort(function(a,b){ return a.frac - b.frac; });
+    gaps.forEach(function(g){ if (g.frac < 0.85) steps.push(g.html); });
+
+    if (r.slope < -max*0.01 && r.n >= 2){
+      steps.push('<b>Your trend is pointing down</b> (' + fmt(r.slope, max) + ' per test). Before adding more tests, review the last one question by question — more volume on top of a leak will not fix it.');
+    }
+    var target = parseFloat(els.target.value);
+    if (isFinite(target) && target > r.pred && r.slope > 0 && r.n >= 2){
+      var needed = Math.ceil((target - r.pred) / (r.slope * 0.5));
+      if (needed >= 1 && needed <= 12){
+        steps.push('<b>At your current pace</b> (counting on only half your trend holding), you would need about ' + needed + ' more practice test' + (needed===1?'':'s') + ' of steady improvement to reach your goal of ' + fmt(target, max) + '. Treat that as a study-plan size, not a promise.');
+      }
+    }
+    if (steps.length === 0){
+      steps.push('<b>Your evidence is strong — now protect it.</b> Keep one timed, full-length practice per week so the data stays fresh, and taper volume in the last 2–3 days before the real test.');
+      steps.push('<b>Sleep and timing are the remaining variables</b> ScoreCast cannot see. Rehearse the real start time at least once so test morning feels routine.');
+    }
+    return steps.slice(0, 4);
+  }
+
+  /* ---------- Chart ---------- */
+  function renderChart(r){
+    var max = maxVal();
+    var e = state.entries;
+    if (!r){
+      els.chartBox.innerHTML = '<div class="chart-empty">Add at least one practice score and your trajectory will appear here.</div>';
+      return;
+    }
+    var W = 720, H = 260, padL = 44, padR = 70, padT = 18, padB = 30;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var total = e.length + 1; // last slot = prediction
+    function X(i){ return padL + (total <= 1 ? plotW/2 : (i/(total-1))*plotW); }
+    // Y domain: fit data with headroom, clamped to scale
+    var vals = e.map(function(x){ return x.score; }).concat([r.low, r.high]);
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var span = Math.max(hi - lo, max*0.15);
+    lo = Math.max(0, lo - span*0.18); hi = Math.min(max, hi + span*0.18);
+    if (hi - lo < max*0.1){ hi = Math.min(max, lo + max*0.1); }
+    function Y(v){ return padT + plotH - ((v - lo)/(hi - lo))*plotH; }
+
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var gridC = dark ? '#334155' : '#d9e0d9';
+    var txtC = dark ? '#8fa195' : '#6b7a70';
+    var teal = dark ? '#2dd4bf' : '#0f766e';
+    var amber = dark ? '#fbbf24' : '#b45309';
+
+    var s = '';
+    // gridlines (4)
+    for (var g = 0; g <= 4; g++){
+      var gv = lo + (hi-lo)*g/4, gy = Y(gv);
+      s += '<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="'+gridC+'" stroke-width="1"/>';
+      s += '<text x="'+(padL-6)+'" y="'+(gy+4)+'" font-size="11" fill="'+txtC+'" text-anchor="end" font-family="IBM Plex Mono, monospace">'+fmt(gv, max)+'</text>';
+    }
+    // range band at prediction slot
+    var px = X(e.length);
+    s += '<rect x="'+(px-26)+'" y="'+Y(r.high)+'" width="52" height="'+Math.max(4, Y(r.low)-Y(r.high))+'" rx="6" fill="'+amber+'" opacity="0.16"/>';
+    // connecting line
+    var pts = e.map(function(x,i){ return X(i)+','+Y(x.score); }).join(' ');
+    if (e.length >= 2){
+      s += '<polyline points="'+pts+'" fill="none" stroke="'+teal+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      // dashed projection to prediction
+      s += '<line x1="'+X(e.length-1)+'" y1="'+Y(e[e.length-1].score)+'" x2="'+px+'" y2="'+Y(r.pred)+'" stroke="'+amber+'" stroke-width="2" stroke-dasharray="5 4"/>';
+    }
+    // target line
+    var target = parseFloat(els.target.value);
+    if (isFinite(target) && target >= lo && target <= hi){
+      s += '<line x1="'+padL+'" y1="'+Y(target)+'" x2="'+(W-padR)+'" y2="'+Y(target)+'" stroke="'+amber+'" stroke-width="1.5" stroke-dasharray="2 4" opacity="0.8"/>';
+      s += '<text x="'+(W-padR+4)+'" y="'+(Y(target)+4)+'" font-size="11" font-weight="700" fill="'+amber+'">GOAL</text>';
+    }
+    // practice dots
+    e.forEach(function(x,i){
+      s += '<circle cx="'+X(i)+'" cy="'+Y(x.score)+'" r="5.5" fill="'+teal+'" stroke="'+(dark?'#1a221c':'#ffffff')+'" stroke-width="2"/>';
+      s += '<text x="'+X(i)+'" y="'+(Y(x.score)-12)+'" font-size="12" font-weight="700" fill="'+teal+'" text-anchor="middle" font-family="IBM Plex Mono, monospace">'+fmt(x.score, max)+'</text>';
+      s += '<text x="'+X(i)+'" y="'+(H-8)+'" font-size="11" fill="'+txtC+'" text-anchor="middle">'+(i+1)+'</text>';
+    });
+    // prediction marker
+    s += '<circle cx="'+px+'" cy="'+Y(r.pred)+'" r="7" fill="'+amber+'" stroke="'+(dark?'#1a221c':'#ffffff')+'" stroke-width="2.5"/>';
+    s += '<text x="'+px+'" y="'+(Y(r.pred)-14)+'" font-size="13" font-weight="700" fill="'+amber+'" text-anchor="middle" font-family="IBM Plex Mono, monospace">'+fmt(r.pred, max)+'</text>';
+    s += '<text x="'+px+'" y="'+(H-8)+'" font-size="11" font-weight="700" fill="'+amber+'" text-anchor="middle">REAL</text>';
+
+    els.chartBox.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Chart of practice scores and predicted real score">' + s + '</svg>';
+  }
+
+  /* ---------- Render ---------- */
+  function setBd(key, pts, cap){
+    var fill = document.querySelector('[data-bd="'+key+'"]');
+    var val = document.querySelector('[data-bdv="'+key+'"]');
+    var frac = cap ? pts/cap : 0;
+    fill.style.width = (frac*100) + '%';
+    fill.className = 'bd-fill' + (frac < 0.4 ? ' bad' : (frac < 0.75 ? ' weak' : ''));
+    val.textContent = Math.round(pts) + '/' + cap;
+  }
+
+  function render(){
+    var max = maxVal();
+    var r = compute();
+
+    // days hint
+    if (els.testDate.value){
+      var d = daysBetween(todayStr(), els.testDate.value);
+      if (d > 0) els.daysHint.textContent = d + (d===1 ? ' day' : ' days') + ' until test day. ' + (r && r.n < 3 ? 'That is enough runway for ' + Math.min(3, d) + ' more full practice tests if you space them out.' : 'Keep your latest practice within a week of the real thing.');
+      else if (d === 0) els.daysHint.textContent = 'Test day is today — trust the range, not just the headline number. Good luck.';
+      else els.daysHint.textContent = 'That date has passed. Update it if you are prepping for a retake.';
+    } else {
+      els.daysHint.textContent = 'Add a date and ScoreCast will factor in how much runway you have left.';
+    }
+
+    // entries list
+    els.countLabel.textContent = state.entries.length + (state.entries.length===1 ? ' practice test added' : ' practice tests added');
+    if (state.entries.length === 0){
+      els.entries.innerHTML = '<div class="empty"><strong>No practice scores yet</strong>Add your most recent practice tests above — or load an example at the top to see how it works.</div>';
+    } else {
+      els.entries.innerHTML = '';
+      state.entries.forEach(function(en, idx){
+        var ci = condInfo(en.cond);
+        var row = document.createElement('div');
+        row.className = 'entry';
+        row.innerHTML =
+          '<div class="entry-score">' + fmt(en.score, max) + '<small>/' + fmt(max, max) + '</small></div>' +
+          '<div class="entry-meta"><b></b><span>' + niceDate(en.date) + '</span></div>' +
+          '<span class="badge ' + ci.cls + '">' + ci.label + '</span>';
+        row.querySelector('b').textContent = en.label || ('Practice ' + (idx+1));
+        var del = document.createElement('button');
+        del.className = 'del'; del.textContent = '×';
+        del.setAttribute('aria-label', 'Remove practice score ' + fmt(en.score, max));
+        del.addEventListener('click', function(){ state.entries.splice(idx, 1); render(); });
+        row.appendChild(del);
+        els.entries.appendChild(row);
+      });
+    }
+
+    // stats
+    if (r){
+      els.statsRow.style.display = 'grid';
+      els.stAvg.textContent = fmt(r.mean, max);
+      els.stBest.textContent = fmt(r.best, max);
+      els.stRecent.textContent = fmt(state.entries[state.entries.length-1].score, max);
+      els.stTrend.textContent = (r.n < 2 ? '—' : (r.slope > 0.05 ? '+' : '') + fmt(r.slope, max));
+    } else {
+      els.statsRow.style.display = 'none';
+    }
+
+    // prediction
+    if (!r){
+      els.predScore.innerHTML = '—';
+      els.predRange.textContent = 'Add a practice score to get a prediction';
+      els.goalLine.className = 'goal-line';
+      els.trustNum.textContent = '—';
+      els.trustTitle.textContent = 'No data yet';
+      els.trustDesc.textContent = 'The trust meter rates how reliable this prediction is, based on the practice evidence behind it.';
+      els.trustFill.style.width = '0%';
+      els.trustFill.style.background = '#cbd5c9';
+      els.gaugeArc.style.strokeDashoffset = '276.5';
+      els.gaugeArc.style.stroke = '#cbd5c9';
+      setBd('amount', 0, 35); setBd('consist', 0, 25); setBd('cond', 0, 25); setBd('recent', 0, 15);
+    } else {
+      var testLabel = (els.testName.value || 'your test').trim();
+      els.predScore.innerHTML = fmt(r.pred, max) + ' <small>/ ' + fmt(max, max) + '</small>';
+      els.predRange.innerHTML = 'Likely range on ' + escapeHtml(testLabel) + ': <b>' + fmt(r.low, max) + ' – ' + fmt(r.high, max) + '</b>';
+      // goal
+      var target = parseFloat(els.target.value);
+      if (isFinite(target) && target >= 0 && target <= max){
+        var gap = target - r.pred;
+        els.goalLine.className = 'goal-line show ' + (gap <= 0 ? 'good' : 'bad');
+        if (gap <= 0) els.goalLine.textContent = '✓ Your prediction (' + fmt(r.pred, max) + ') is at or above your goal of ' + fmt(target, max) + '. Even the low end of your range is ' + fmt(r.low, max) + (r.low >= target ? ' — goal covered across the whole range.' : '.');
+        else els.goalLine.textContent = 'Goal: ' + fmt(target, max) + ' — you are ' + fmt(gap, max) + ' points short on prediction. ' + (r.high >= target ? 'Your goal is inside your likely range, so it is reachable on a good day.' : 'Your goal sits above your current likely range — closing that gap is the study plan.');
+      } else {
+        els.goalLine.className = 'goal-line';
+      }
+      var tm = trustMeta(r.trust);
+      els.trustNum.textContent = r.trust;
+      els.trustTitle.textContent = tm.title;
+      els.trustDesc.textContent = tm.desc;
+      els.trustFill.style.width = r.trust + '%';
+      els.trustFill.style.background = tm.color;
+      els.gaugeArc.style.strokeDashoffset = String(276.5 * (1 - r.trust/100));
+      els.gaugeArc.style.stroke = tm.color;
+      setBd('amount', r.amountPts, 35);
+      setBd('consist', r.consistPts, 25);
+      setBd('cond', r.condPts, 25);
+      setBd('recent', r.recentPts, 15);
+    }
+
+    // next steps
+    els.nextList.innerHTML = nextSteps(r).map(function(h){ return '<li>' + h + '</li>'; }).join('');
+
+    renderChart(r);
+  }
+
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
