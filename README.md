@@ -21,3 +21,10 @@ Three one-tap example students (steady climber, inconsistent scores, only one te
 - Demo video (max 3 min) required
 
 Built by Patrick Chen (TheCrabbypatty).
+
+
+## Last Updated
+
+<!-- TIMESTAMP_START -->
+_Last updated: 2026-12-06 11:09 UTC_
+<!-- TIMESTAMP_END -->
