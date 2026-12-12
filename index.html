@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>ScoreCast — Predict your real test score</title>
+<title>ScoreCast: Predict your real test score</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -282,7 +282,7 @@
       </div>
       <div>
         <h1>ScoreCast</h1>
-        <p class="tagline">Predict your <strong>real test score</strong> from your practice scores — and see exactly how much you should trust that number.</p>
+        <p class="tagline">Predict your <strong>real test score</strong> from your practice scores, and see exactly how much you should trust that number.</p>
       </div>
     </div>
     <div class="header-meta">
@@ -333,7 +333,7 @@
           </div>
           <div class="field">
             <label for="targetScore">Goal score <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)">(optional)</span></label>
-            <input type="number" id="targetScore" placeholder="—" min="0" step="any">
+            <input type="number" id="targetScore" placeholder="-" min="0" step="any">
           </div>
         </div>
         <div class="grid2">
@@ -350,7 +350,7 @@
       <!-- Add scores -->
       <section class="card" aria-labelledby="add-h">
         <h2 id="add-h"><span class="num">2</span> Your practice scores</h2>
-        <p class="sub">Add them in the order you took them, oldest first. Honest conditions matter — an untimed practice is not the same signal as a timed, full-length one.</p>
+        <p class="sub">Add them in the order you took them, oldest first. Honest conditions matter, an untimed practice is not the same signal as a timed, full-length one.</p>
 
         <div class="add-box">
           <div class="grid3">
@@ -384,10 +384,10 @@
         <div class="entries" id="entries"></div>
 
         <div class="stats-row" id="statsRow" style="display:none">
-          <div class="stat"><b id="stAvg">—</b><span>Average</span></div>
-          <div class="stat"><b id="stBest">—</b><span>Best</span></div>
-          <div class="stat"><b id="stRecent">—</b><span>Most recent</span></div>
-          <div class="stat"><b id="stTrend">—</b><span>Trend / test</span></div>
+          <div class="stat"><b id="stAvg">-</b><span>Average</span></div>
+          <div class="stat"><b id="stBest">-</b><span>Best</span></div>
+          <div class="stat"><b id="stRecent">-</b><span>Most recent</span></div>
+          <div class="stat"><b id="stTrend">-</b><span>Trend / test</span></div>
         </div>
       </section>
 
@@ -409,9 +409,9 @@
         <details>
           <summary>How ScoreCast calculates this</summary>
           <div class="how" style="margin-top:10px">
-            <p><strong>Prediction:</strong> a recency-weighted average of your practice scores (your latest test counts the most, older ones decay by 20% each step back), plus half of your per-test trend projected one test forward. A rising trend nudges the prediction up; a falling one pulls it down — but never by the full slope, because trends rarely continue in a straight line.</p>
+            <p><strong>Prediction:</strong> a recency-weighted average of your practice scores (your latest test counts the most, older ones decay by 20% each step back), plus half of your per-test trend projected one test forward. A rising trend nudges the prediction up; a falling one pulls it down, but never by the full slope, because trends rarely continue in a straight line.</p>
             <p><strong>Likely range:</strong> built from how spread out your scores are and how many you have. Fewer, swingier scores = a wider range. The range is roughly <code>prediction ± (spread ÷ √n × 1.4 + a small floor)</code>, clamped to the test scale.</p>
-            <p><strong>Trust score:</strong> 100 points across four things — how many tests you've taken (35), how consistent they are (25), how test-like the conditions were (25), and how recent the latest one is (15). It measures the quality of the <em>evidence</em>, not how good your score is. A low predicted score can still have high trust.</p>
+            <p><strong>Trust score:</strong> 100 points across four things, how many tests you've taken (35), how consistent they are (25), how test-like the conditions were (25), and how recent the latest one is (15). It measures the quality of the <em>evidence</em>, not how good your score is. A low predicted score can still have high trust.</p>
             <p>This is an estimate from your practice data only. It can't account for test-day nerves, sleep, or a test that covers different material than your practices did.</p>
           </div>
         </details>
@@ -423,7 +423,7 @@
       <h2 id="pred-h" class="sr-only">Your prediction</h2>
       <div class="pred-top">
         <div class="pred-label">Predicted real score</div>
-        <div class="pred-score" id="predScore">—</div>
+        <div class="pred-score" id="predScore">-</div>
         <div class="pred-range" id="predRange">Add a practice score to get a prediction</div>
         <div class="goal-line" id="goalLine"></div>
       </div>
@@ -435,7 +435,7 @@
               <circle cx="52" cy="52" r="44" fill="none" stroke="var(--bg2)" stroke-width="10"/>
               <circle id="gaugeArc" cx="52" cy="52" r="44" fill="none" stroke="#cbd5c9" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset .5s ease, stroke .3s"/>
             </svg>
-            <div class="gauge-center"><div><b id="trustNum">—</b><span>Trust / 100</span></div></div>
+            <div class="gauge-center"><div><b id="trustNum">-</b><span>Trust / 100</span></div></div>
           </div>
           <div class="trust-text">
             <h3 id="trustTitle">No data yet</h3>
@@ -454,7 +454,7 @@
         <div class="next-box">
           <h3>What to do next</h3>
           <ol id="nextList">
-            <li><b>Add your first practice score</b> above — even one score gives you a starting estimate.</li>
+            <li><b>Add your first practice score</b> above, even one score gives you a starting estimate.</li>
             <li><b>Aim for 3+ tests</b> under timed, full-length conditions. That's where predictions start meaning something.</li>
           </ol>
         </div>
@@ -462,7 +462,7 @@
     </aside>
   </div>
 
-  <p class="foot">ScoreCast · Built for BUILD 4 ALL · Your scores stay in this tab — nothing is saved or sent anywhere.<br>Use the prediction as a planning tool, not a guarantee: the fastest way to raise it is another honest, timed practice test.</p>
+  <p class="foot">ScoreCast · Built for BUILD 4 ALL · Your scores stay in this tab, nothing is saved or sent anywhere.<br>Use the prediction as a planning tool, not a guarantee: the fastest way to raise it is another honest, timed practice test.</p>
 </div>
 
 <script>
@@ -559,7 +559,7 @@
     var max = maxVal();
     var raw = els.newScore.value.trim();
     var score = parseFloat(raw);
-    if (raw === '' || !isFinite(score)){ showError('Enter a score first — a number between 0 and ' + fmt(max, max) + '.'); return; }
+    if (raw === '' || !isFinite(score)){ showError('Enter a score first, a number between 0 and ' + fmt(max, max) + '.'); return; }
     if (score < 0 || score > max){ showError('That score is outside the 0–' + fmt(max, max) + ' scale. Check the max score in step 1 if your test uses a different scale.'); return; }
     hideError();
     addEntry(score, els.newDate.value, els.newLabel.value.trim(), state.cond);
@@ -660,7 +660,7 @@
     // Amount (35)
     var amountPts = [0, 9, 18, 26, 31, 35][Math.min(n, 5)];
     if (n > 5) amountPts = 35;
-    // Consistency (25) — spread relative to scale
+    // Consistency (25), spread relative to scale
     var consistPts;
     if (n === 1) consistPts = 10;
     else {
@@ -696,10 +696,10 @@
   }
 
   function trustMeta(t){
-    if (t >= 85) return {title:'High trust', color:'#15803d', desc:'Plenty of recent, consistent, test-like data. Plan around this number — it is unlikely to be far off.'};
-    if (t >= 65) return {title:'Solid trust', color:'#0f766e', desc:'A usable prediction. The range is honest — your real score will most likely land inside it.'};
+    if (t >= 85) return {title:'High trust', color:'#15803d', desc:'Plenty of recent, consistent, test-like data. Plan around this number, it is unlikely to be far off.'};
+    if (t >= 65) return {title:'Solid trust', color:'#0f766e', desc:'A usable prediction. The range is honest, your real score will most likely land inside it.'};
     if (t >= 40) return {title:'Shaky trust', color:'#b45309', desc:'Treat this as a rough estimate, not a forecast. One or two more good practice tests would tighten it a lot.'};
-    return {title:'Low trust', color:'#b42318', desc:'This is mostly a guess right now. The number matters less than the range — and the fix list below matters most.'};
+    return {title:'Low trust', color:'#b42318', desc:'This is mostly a guess right now. The number matters less than the range, and the fix list below matters most.'};
   }
 
   function nextSteps(r){
@@ -707,22 +707,22 @@
     var steps = [];
     if (!r){
       return [
-        '<b>Add your first practice score</b> above — even one score gives you a starting estimate.',
+        '<b>Add your first practice score</b> above, even one score gives you a starting estimate.',
         '<b>Aim for 3+ tests</b> under timed, full-length conditions. That is where predictions start meaning something.'
       ];
     }
     // Rank weaknesses
     var gaps = [
-      {key:'amount', frac: r.amountPts/35, html:'<b>Take more practice tests.</b> You have ' + r.n + (r.n===1?' test':' tests') + ' — the prediction firms up fast between tests 2 and 4. One more test is the single biggest trust boost available.'},
-      {key:'consist', frac: r.consistPts/25, html:'<b>Find out why your scores swing.</b> Your spread is ±' + fmt(r.sd, max) + ' points. Grade each practice by topic: if the misses cluster in one area, that is your study target — steadier scores mean a tighter, more trustworthy range.'},
-      {key:'cond', frac: r.condPts/25, html:'<b>Make your next practice test-like:</b> timed, full-length, no notes, one sitting. Untimed scores usually flatter you, so ScoreCast discounts them — a realistic run is worth more than a higher casual one.'},
-      {key:'recent', frac: r.recentPts/15, html:'<b>Take a fresh practice soon.</b> Your latest score is aging — what you can do this week predicts test day better than what you could do weeks ago.'}
+      {key:'amount', frac: r.amountPts/35, html:'<b>Take more practice tests.</b> You have ' + r.n + (r.n===1?' test':' tests') + ', the prediction firms up fast between tests 2 and 4. One more test is the single biggest trust boost available.'},
+      {key:'consist', frac: r.consistPts/25, html:'<b>Find out why your scores swing.</b> Your spread is ±' + fmt(r.sd, max) + ' points. Grade each practice by topic: if the misses cluster in one area, that is your study target, steadier scores mean a tighter, more trustworthy range.'},
+      {key:'cond', frac: r.condPts/25, html:'<b>Make your next practice test-like:</b> timed, full-length, no notes, one sitting. Untimed scores usually flatter you, so ScoreCast discounts them, a realistic run is worth more than a higher casual one.'},
+      {key:'recent', frac: r.recentPts/15, html:'<b>Take a fresh practice soon.</b> Your latest score is aging, what you can do this week predicts test day better than what you could do weeks ago.'}
     ];
     gaps.sort(function(a,b){ return a.frac - b.frac; });
     gaps.forEach(function(g){ if (g.frac < 0.85) steps.push(g.html); });
 
     if (r.slope < -max*0.01 && r.n >= 2){
-      steps.push('<b>Your trend is pointing down</b> (' + fmt(r.slope, max) + ' per test). Before adding more tests, review the last one question by question — more volume on top of a leak will not fix it.');
+      steps.push('<b>Your trend is pointing down</b> (' + fmt(r.slope, max) + ' per test). Before adding more tests, review the last one question by question, more volume on top of a leak will not fix it.');
     }
     var target = parseFloat(els.target.value);
     if (isFinite(target) && target > r.pred && r.slope > 0 && r.n >= 2){
@@ -732,7 +732,7 @@
       }
     }
     if (steps.length === 0){
-      steps.push('<b>Your evidence is strong — now protect it.</b> Keep one timed, full-length practice per week so the data stays fresh, and taper volume in the last 2–3 days before the real test.');
+      steps.push('<b>Your evidence is strong, now protect it.</b> Keep one timed, full-length practice per week so the data stays fresh, and taper volume in the last 2–3 days before the real test.');
       steps.push('<b>Sleep and timing are the remaining variables</b> ScoreCast cannot see. Rehearse the real start time at least once so test morning feels routine.');
     }
     return steps.slice(0, 4);
@@ -819,7 +819,7 @@
     if (els.testDate.value){
       var d = daysBetween(todayStr(), els.testDate.value);
       if (d > 0) els.daysHint.textContent = d + (d===1 ? ' day' : ' days') + ' until test day. ' + (r && r.n < 3 ? 'That is enough runway for ' + Math.min(3, d) + ' more full practice tests if you space them out.' : 'Keep your latest practice within a week of the real thing.');
-      else if (d === 0) els.daysHint.textContent = 'Test day is today — trust the range, not just the headline number. Good luck.';
+      else if (d === 0) els.daysHint.textContent = 'Test day is today, trust the range, not just the headline number. Good luck.';
       else els.daysHint.textContent = 'That date has passed. Update it if you are prepping for a retake.';
     } else {
       els.daysHint.textContent = 'Add a date and ScoreCast will factor in how much runway you have left.';
@@ -828,7 +828,7 @@
     // entries list
     els.countLabel.textContent = state.entries.length + (state.entries.length===1 ? ' practice test added' : ' practice tests added');
     if (state.entries.length === 0){
-      els.entries.innerHTML = '<div class="empty"><strong>No practice scores yet</strong>Add your most recent practice tests above — or load an example at the top to see how it works.</div>';
+      els.entries.innerHTML = '<div class="empty"><strong>No practice scores yet</strong>Add your most recent practice tests above, or load an example at the top to see how it works.</div>';
     } else {
       els.entries.innerHTML = '';
       state.entries.forEach(function(en, idx){
@@ -855,17 +855,17 @@
       els.stAvg.textContent = fmt(r.mean, max);
       els.stBest.textContent = fmt(r.best, max);
       els.stRecent.textContent = fmt(state.entries[state.entries.length-1].score, max);
-      els.stTrend.textContent = (r.n < 2 ? '—' : (r.slope > 0.05 ? '+' : '') + fmt(r.slope, max));
+      els.stTrend.textContent = (r.n < 2 ? '-' : (r.slope > 0.05 ? '+' : '') + fmt(r.slope, max));
     } else {
       els.statsRow.style.display = 'none';
     }
 
     // prediction
     if (!r){
-      els.predScore.innerHTML = '—';
+      els.predScore.innerHTML = '-';
       els.predRange.textContent = 'Add a practice score to get a prediction';
       els.goalLine.className = 'goal-line';
-      els.trustNum.textContent = '—';
+      els.trustNum.textContent = '-';
       els.trustTitle.textContent = 'No data yet';
       els.trustDesc.textContent = 'The trust meter rates how reliable this prediction is, based on the practice evidence behind it.';
       els.trustFill.style.width = '0%';
@@ -882,8 +882,8 @@
       if (isFinite(target) && target >= 0 && target <= max){
         var gap = target - r.pred;
         els.goalLine.className = 'goal-line show ' + (gap <= 0 ? 'good' : 'bad');
-        if (gap <= 0) els.goalLine.textContent = '✓ Your prediction (' + fmt(r.pred, max) + ') is at or above your goal of ' + fmt(target, max) + '. Even the low end of your range is ' + fmt(r.low, max) + (r.low >= target ? ' — goal covered across the whole range.' : '.');
-        else els.goalLine.textContent = 'Goal: ' + fmt(target, max) + ' — you are ' + fmt(gap, max) + ' points short on prediction. ' + (r.high >= target ? 'Your goal is inside your likely range, so it is reachable on a good day.' : 'Your goal sits above your current likely range — closing that gap is the study plan.');
+        if (gap <= 0) els.goalLine.textContent = '✓ Your prediction (' + fmt(r.pred, max) + ') is at or above your goal of ' + fmt(target, max) + '. Even the low end of your range is ' + fmt(r.low, max) + (r.low >= target ? ', goal covered across the whole range.' : '.');
+        else els.goalLine.textContent = 'Goal: ' + fmt(target, max) + ', you are ' + fmt(gap, max) + ' points short on prediction. ' + (r.high >= target ? 'Your goal is inside your likely range, so it is reachable on a good day.' : 'Your goal sits above your current likely range, closing that gap is the study plan.');
       } else {
         els.goalLine.className = 'goal-line';
       }
